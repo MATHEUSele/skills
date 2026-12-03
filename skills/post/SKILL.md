@@ -24,7 +24,12 @@ Procure-os no workspace atual (busca recursiva). Se não existirem, crie-os na r
 - **Hashtags:** 3 a 5 hashtags relevantes no final.
 
 ## Passo 3: Arte visual (1:1)
-Gere uma imagem quadrada (1:1), limpa e profissional, representando a metáfora visual do conceito central do post: título curto em português, hierarquia clara, sem poluição visual e sem logos protegidos. Use a ferramenta/subagente de geração de imagens disponível; se não houver nenhuma, entregue um prompt de imagem detalhado pronto para usar.
+Antes de gerar a arte de **cada post**, defina a direção visual com o usuário:
+
+1. Se ele já descreveu a estética, referências, cores ou composição desejadas, use essas escolhas sem pedir de novo.
+2. Caso contrário, sugira de 4 a 6 direções visuais concretas e diferentes, adaptadas ao conceito do post. Apresente cada uma em uma linha com estilo, paleta e elemento principal. Inclua possibilidades como editorial minimalista, diagrama técnico, ilustração isométrica, colagem conceitual, fotografia conceitual ou 3D, escolhendo apenas as que fizerem sentido para o tema. Termine com a opção **“Outra: descreva a estética que você imagina”**. Pergunte qual o usuário prefere e aguarde a escolha antes de gerar a imagem. Não assuma uma estética padrão.
+3. Transforme a escolha em uma direção de arte específica: metáfora visual ligada ao conteúdo, composição, paleta, tratamento de luz/textura e tipografia coerentes. A imagem deve ser quadrada (1:1), legível em tamanho pequeno e ter um ponto focal claro. Use um título curto em português apenas se ele ajudar a comunicar a ideia; confira a grafia no resultado. Evite elementos decorativos genéricos, excesso de texto e logos protegidos.
+4. Gere a imagem com a ferramenta de imagens disponível e confira o resultado visual. Se houver texto incorreto, baixa legibilidade ou a estética escolhida não aparecer, ajuste o prompt e gere uma nova versão. Se não houver ferramenta de imagem, entregue um prompt detalhado que preserve a direção escolhida.
 
 ## Passo 4: Registro e entrega
 1. Registre a data (AAAA-MM-DD) e o tema em `Temas de Posts LinkedIn.md` e salve o texto completo + referência (caminho) da imagem em `Histórico de Posts LinkedIn.md`.
