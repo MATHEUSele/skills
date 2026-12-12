@@ -3,7 +3,7 @@
 Cada documento DEVE ter exatamente as seções base abaixo, na ordem. Quando o `profile` do projeto exigir seções extras, inclua-as logo após as seções base do respectivo documento. Seção sem conteúdo: escreva `N/A — <motivo>`. Nunca omita seções.
 
 ## 01_system_architecture.md
-1. Visão geral e componentes · 2. Stack e versões · 3. Estrutura de diretórios · 4. Padrões de projeto · 5. Ciclo de vida da requisição · 6. Autenticação/autorização · 7. Segurança e privacidade · 8. Diretrizes de UX/UI
+1. Arquitetura escolhida e justificativa · 2. Visão geral e componentes · 3. Stack e versões · 4. Estrutura de diretórios · 5. Padrões de projeto · 6. Ciclo de vida da requisição · 7. Autenticação/autorização · 8. Segurança e privacidade · 9. Diretrizes de UX/UI
 
 ### Seções extras por perfil
 - `ia-automacao`: 9. Arquitetura do agente, memória/estado e fluxo de orquestração

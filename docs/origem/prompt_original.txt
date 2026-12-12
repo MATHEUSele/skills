@@ -65,9 +65,15 @@ Crie a pasta `.agents/skills/` com os arquivos `SKILL.md` (com frontmatter YAML 
 
 3. **`.agents/skills/end/SKILL.md` (Skill `/end`):**
    - Executa `git add .` e commit padronizado: `git commit -m "<BACK-ID>: <descricao>"`.
-   - Executa `git push origin <branch_da_issue>`.
+   - Executa `git push origin <branch_da_issue>` e abre/atualiza um Pull Request para a branch de integração do projeto.
+   - Nunca faz merge direto em `main`, `develop` ou outra branch protegida; toda integração ocorre exclusivamente pelo Pull Request, após revisões e checks.
    - Atualiza o status do BACK para `Done` em `.agents/backlog.md` (e da Issue se todos os BACKs dela estiverem concluídos).
    - Informa o encerramento com sucesso e sugere a próxima task a executar.
+
+### Regras adicionais do setup
+
+- O comando `/setup-projeto` aceita `--arquitetura <opção>` ou pergunta a arquitetura antes de gerar os arquivos. As opções são `monolito`, `monolito-modular`, `microservicos`, `event-driven`, `serverless` e `pipeline`.
+- Registre a escolha em `project.architecture`, justifique-a em `.agents/01_system_architecture.md` e crie `.agents/guidelines.md` a partir do template de guidelines.
 
 ---
 

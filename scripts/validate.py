@@ -21,6 +21,10 @@ REQUIRED_README_TEMPLATES = [
     "templates/readme/logo.template.svg",
     "templates/readme/demo.template.svg",
 ]
+REQUIRED_SETUP_FILES = [
+    "templates/guidelines.md",
+    "rules/architectures/README.md",
+]
 BACKTICK_PATH_RE = re.compile(r"`((?:templates|rules)/[^`\s]+)`")
 
 
@@ -140,10 +144,16 @@ def validate_yaml_templates(results: list[tuple[bool, str]]) -> None:
         import yaml  # type: ignore
 
         data = yaml.safe_load(config_tpl.read_text(encoding="utf-8"))
-        if isinstance(data, dict) and "project" in data:
-            results.append((True, "templates/project.config.yml: YAML válido"))
-        else:
+        if not isinstance(data, dict) or not isinstance(data.get("project"), dict):
             results.append((False, "templates/project.config.yml: chave 'project' ausente"))
+        elif not data["project"].get("architecture") == "":
+            results.append((False, "templates/project.config.yml: architecture deve iniciar vazio para exigir escolha explícita"))
+        elif not isinstance(data.get("git"), dict) or not data["git"].get("main_branch"):
+            results.append((False, "templates/project.config.yml: git.main_branch ausente"))
+        elif "In Review" not in data.get("backlog", {}).get("statuses", []):
+            results.append((False, "templates/project.config.yml: status 'In Review' ausente"))
+        else:
+            results.append((True, "templates/project.config.yml: YAML válido e campos de setup presentes"))
     except ImportError:
         results.append((True, "templates/project.config.yml: checagem YAML ignorada (PyYAML ausente)"))
     except Exception as exc:
@@ -157,6 +167,23 @@ def validate_readme_templates(results: list[tuple[bool, str]]) -> None:
             results.append((True, f"{rel}: template de README presente"))
         else:
             results.append((False, f"{rel}: template de README ausente ou vazio"))
+
+
+def validate_setup_files(results: list[tuple[bool, str]]) -> None:
+    for rel in REQUIRED_SETUP_FILES:
+        path = ROOT / rel
+        if path.is_file() and path.stat().st_size > 0:
+            results.append((True, f"{rel}: arquivo de setup presente"))
+        else:
+            results.append((False, f"{rel}: arquivo de setup ausente ou vazio"))
+
+    setup_skill = ROOT / "skills/setup-projeto/SKILL.md"
+    content = setup_skill.read_text(encoding="utf-8") if setup_skill.is_file() else ""
+    for token in ("--arquitetura", "project.architecture", ".agents/guidelines.md"):
+        if token in content:
+            results.append((True, f"skills/setup-projeto/SKILL.md: fluxo contém {token}"))
+        else:
+            results.append((False, f"skills/setup-projeto/SKILL.md: fluxo não documenta {token}"))
 
 
 def validate_svgs(results: list[tuple[bool, str]]) -> None:
@@ -193,6 +220,7 @@ def main() -> int:
     validate_readme_templates(results)
     validate_svgs(results)
     validate_yaml_templates(results)
+    validate_setup_files(results)
 
     failed = 0
     for ok, msg in results:

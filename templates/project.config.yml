@@ -4,6 +4,8 @@ project:
   # Perfil principal do projeto: dev | ia-automacao | dados
   # Mapeamento para rules/stacks/: dev -> dev-software.md | ia-automacao -> ia-automacao.md | dados -> analise-dados.md
   profile: dev
+  # Arquitetura escolhida no /setup-projeto. Opções em rules/architectures/README.md
+  architecture: ""
   stack: []              # módulos extras em rules/stacks/<stack>.md (ex.: [python, postgres])
 
 team:                    # membros que podem ser responsáveis por Issues
@@ -13,13 +15,13 @@ team:                    # membros que podem ser responsáveis por Issues
 backlog:
   sprints: true
   one_owner_per_issue: true     # só o responsável da Issue executa seus BACKs
-  statuses: [To Do, In Progress, Done]
+  statuses: [To Do, In Progress, In Review, Done]
 
 git:
   branch_pattern: "issue-{n}"   # NUNCA nome de BACK
   commit_format: "{back_id}: {descricao}"
   remote: origin
-  main_branch: main
+  main_branch: main             # branch padrão de integração dos Pull Requests
 
 checks:                  # rodados por /executar e /end antes de concluir
   lint: ""

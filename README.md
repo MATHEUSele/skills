@@ -69,7 +69,7 @@ sequenceDiagram
   A->>G: Lê docs + regras, cria branch issue-1, roda checks
   A-->>U: Entrega diff + evidências (sem commit)
   U->>A: /end
-  A->>G: Atualiza backlog, commita BACK, grava sessions.md + HEAD, push
+  A->>G: Atualiza backlog, commita BACK, grava sessions.md + HEAD, push e abre PR
   Note over U,G: Nova conversa / outro dia
   U->>A: /init
   A->>G: Lê sessions.md + git log/diff desde o HEAD salvo
@@ -82,12 +82,12 @@ sequenceDiagram
 
 | Comando | Emoji | O que faz | Altera arquivos? |
 |---|:---:|---|:---:|
-| `/setup-projeto` | 🛠️ | Cria `.agents/` (config, 5 docs, backlog, `sessions.md`, stack) e adaptadores | Sim |
+| `/setup-projeto [--arquitetura <opção>]` | 🛠️ | Cria `.agents/` (config, guidelines, arquitetura escolhida, 5 docs, backlog, `sessions.md`, stack) e adaptadores | Sim |
 | `/init` | 🧭 | Lê `sessions.md` + `git log/diff` desde a última sessão e entrega briefing | Não |
 | `/backlog` | 📋 | Renderiza Issues e BACKs com resumo por status e próxima task livre | Não |
 | `/executar <BACK-ID>` | ⚙️ | Lê os docs, muda para branch da Issue, implementa e roda `checks` | Sim |
 | `/revisar [BACK-ID]` | 🔍 | Auditoria adversarial (subagente isolado quando suportado) contra docs, regras, casos de borda e checks | Não |
-| `/end` | ✅ | Atualiza backlog, faz stage seletivo, commit, grava `sessions.md` e push | Sim |
+| `/end` | ✅ | Atualiza backlog, faz stage seletivo, commit, grava `sessions.md`, push e abre/atualiza PR | Sim |
 | `/post` | ✍️ | Sugere temas, redige post de LinkedIn, gera arte 1:1 e registra no histórico | Sim |
 | `/conselho <decisão>` | 🏛️ | Protocolo LLM Council: 5 conselheiros, revisão anônima e veredito | Não |
 | `/readme` | 🎨 | Gera ou atualiza `README.md` e SVGs (banner, logo e demo animado) no padrão visual do plugin | Sim |
@@ -95,6 +95,8 @@ sequenceDiagram
 ---
 
 ## 🧩 Perfis suportados
+
+O setup exige uma arquitetura explícita. Use `/setup-projeto --arquitetura monolito-modular` ou escolha uma opção quando o comando perguntar. O catálogo está em [`rules/architectures/README.md`](rules/architectures/README.md), e a escolha fica registrada em `.agents/project.config.yml` e `.agents/01_system_architecture.md`. O setup também cria `.agents/guidelines.md` com práticas de trabalho do projeto.
 
 Em `.agents/project.config.yml`, o campo `project.profile` escolhe o módulo de regras e as seções extras aplicadas aos 5 documentos técnicos:
 
@@ -170,6 +172,7 @@ meu-projeto/
 └─ .agents/
    ├─ project.config.yml
    ├─ backlog.md
+   ├─ guidelines.md
    ├─ sessions.md
    ├─ stacks/
    │  └─ <perfil>.md
@@ -225,7 +228,7 @@ Ao rodar `/setup-projeto` uma vez no repositório do projeto, ele gera `AGENTS.m
 
 ## 🛠️ Roadmap e validação
 
-- **Validador local e CI:** toda alteração passa por `python scripts/validate.py` (e pelo workflow [`.github/workflows/validate.yml`](.github/workflows/validate.yml)), checando manifests JSON, frontmatter das skills, referências internas e presença dos 3 módulos de perfil.
+- **Validador local e CI:** toda alteração passa por `python scripts/validate.py` (e pelo workflow [`.github/workflows/validate.yml`](.github/workflows/validate.yml)), checando manifests JSON, frontmatter das skills, referências internas, configuração e arquivos de setup, além dos 3 módulos de perfil.
 - **Pendências do plugin:**
   - Fechar as decisões transversais em [`rules/code-style.md`](rules/code-style.md) (idioma de identificadores, convenção de nomes, cobertura mínima, logging).
   - Avaliar um comando opcional `/salvar` para registrar `.agents/sessions.md` em pausas sem commit de código.
