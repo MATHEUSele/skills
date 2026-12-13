@@ -11,7 +11,7 @@ Execute o protocolo **LLM Council** em 4 etapas obrigatórias. Não pule etapas 
 Enquadre a pergunta de forma neutra, incluindo contexto relevante (perfil do usuário, restrições, o que está em jogo e histórico do projeto — use `.agents/`, `sessions.md` e a conversa se existirem), sem dar opinião ainda. Se faltar informação crítica, pergunte antes de seguir.
 
 ## Etapa 2: Os 5 conselheiros independentes (em paralelo)
-Analise a questão sob 5 lentes independentes (150–300 palavras cada, sem ficar em cima do muro — cada um defende seu ângulo com força total). Se a ferramenta suportar subagentes, rode os 5 em paralelo, cada um recebendo apenas o enquadramento da Etapa 1; caso contrário, escreva cada parecer sem referenciar os outros.
+Analise a questão sob 5 lentes independentes (150–300 palavras cada, sem ficar em cima do muro — cada um defende seu ângulo com força total). Se a ferramenta suportar subagentes, rode os 5 em paralelo, cada um recebendo apenas o enquadramento da Etapa 1. Limite o fan-out ao necessário, não compartilhe respostas entre conselheiros e registre se a independência foi real ou apenas simulada no mesmo contexto.
 1. **The Contrarian (Advogado do Diabo):** busca falhas fatais, riscos escondidos, pontos fracos e o que pode dar errado ou soar falso.
 2. **The First Principles Thinker (Primeiros Princípios):** questiona as premissas básicas e pergunta se estamos resolvendo o problema certo desde a raiz.
 3. **The Expansionist (Expansionista):** procura o maior potencial de alta (upside), oportunidades ocultas e como multiplicar o impacto.
