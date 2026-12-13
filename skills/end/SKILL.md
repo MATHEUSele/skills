@@ -5,6 +5,8 @@ description: Encerra a task em andamento, com checks, commit padronizado, push d
 
 # /end
 
+Antes de fechar uma task que usou agentes, worktrees, plugins, hooks ou MCPs, confirme que não ficaram processos, branches temporárias, arquivos gerados ou credenciais fora do escopo. Registre no resumo os agentes usados, as permissões relevantes e os checks executados.
+
 1. Identifique a BACK `In Progress` em `.agents/backlog.md`. Se houver mais de uma, pergunte qual. Se nenhuma, pare.
 2. Rode os `checks` do `project.config.yml`. Se falharem, **não commite**: reporte e pare.
 3. Atualize `.agents/backlog.md`: BACK → `In Review` enquanto o Pull Request estiver aberto. Use `Done` somente após confirmar que o Pull Request foi mergeado; Issue → `Done` quando todas as suas BACKs estiverem `Done`.
