@@ -26,6 +26,8 @@ Antes de abrir qualquer arquivo de código alterado:
 1. Rode `git status` e `git diff` completo (incluindo arquivos untracked relacionados à task).
 2. Leia os arquivos modificados ou criados **por inteiro ao redor das alterações** para detectar impactos colaterais não visíveis no diff isolado.
 3. Reexecute de forma independente todos os comandos de `checks` (`lint`, `test`, `build`) definidos em `.agents/project.config.yml` e registre a saída real (sem confiar em execução anterior).
+4. Se houver subagentes, worktrees, hooks, plugins ou MCPs envolvidos, confira o escopo de cada agente, conflitos de arquivos, permissões concedidas, comandos executados e evidências de integração.
+5. Diferencie revisão independente de revisão correlacionada: agentes com o mesmo modelo, contexto ou checklist não constituem independência completa.
 
 ## 4. Falsificação (tentar quebrar)
 Para cada critério de aceite e cada regra de negócio tocada pela task, formule explicitamente pelo menos **1 cenário que poderia quebrá-lo**:
@@ -39,6 +41,8 @@ Verifique no código e nos testes se cada cenário foi realmente tratado e testa
 - **Escopo:** há mudanças fora do que a BACK pede? Refatorações ou renomeações não solicitadas? Dependências novas sem aprovação? Arquivos suspeitos (`.env`, segredos, dumps, dados reais)?
 - **Docs e regras:** alguma decisão contradiz `.agents/01..05_*.md`, `AGENTS.md` ou `.agents/stacks/*`?
 - **Anti-teste-teatro:** os testes verificam comportamento real e caminhos de falha, ou apenas mocks circulares e asserts triviais que continuariam passando mesmo se a lógica principal quebrasse?
+- **Segurança de agentes:** há scripts, hooks, MCPs, tokens, acesso de rede ou escrita fora do workspace sem justificativa e escopo mínimo?
+- **Portabilidade:** a mudança depende de uma ferramenta exclusiva do host sem adaptador ou fallback documentado?
 
 ## 6. Relatório estruturado e veredito
 1. Informe o **Modo de revisão** (`Subagente isolado` ou `Mesmo contexto` + o aviso do passo 1).
