@@ -23,6 +23,18 @@ Um plugin único com regras fixas, templates versionados e skills de ponta a pon
 
 </div>
 
+## Agentes e integrações
+
+O plugin separa o que deve ser compartilhado do que depende de cada host:
+
+- **Skills:** use o formato `SKILL.md` com scripts e referências opcionais.
+- **Regras:** mantenha princípios comuns em `AGENTS.md` e gere adaptadores por ferramenta.
+- **MCP:** conecte ferramentas e dados com permissões mínimas; MCP não substitui o orquestrador.
+- **Paralelismo:** use worktrees e escopos de arquivo não sobrepostos por agente.
+- **Segurança:** audite plugins, hooks, scripts e servidores MCP antes de instalar.
+
+Skills novas deste ciclo: `/orquestrar`, `/auditar-agente`, `/portabilidade` e `/mcp`.
+
 ---
 
 ## 🎯 Por que usar
