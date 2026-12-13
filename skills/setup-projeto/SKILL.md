@@ -8,6 +8,7 @@ description: Prepara um projeto para geração de código previsível. Cria `.ag
 Os templates ficam no plugin, em `../../templates/` relativo a este arquivo. As regras core ficam em `../../rules/AGENTS.md` e os módulos de perfil/stack em `../../rules/stacks/`. Copie os arquivos fixos, sem reescrevê-los.
 
 ## Passos
+Antes de concluir o setup, trate skills, plugins e servidores MCP como componentes separados: registre hosts suportados, permissões mínimas e capacidades nativas ou adaptadas. Não copie componentes de terceiros automaticamente; liste-os para `/auditar-agente`, fixe versões quando possível e mantenha tokens apenas em variáveis de ambiente. Se o projeto usar agentes especializados, organize cada skill em uma pasta com `SKILL.md`, scripts e referências. Na validação, confira também que os adaptadores não prometem capacidades indisponíveis e mostre uma matriz de compatibilidade quando aplicável.
 1. **Coleta.** O comando aceita uma arquitetura explícita, por exemplo `/setup-projeto --arquitetura monolito-modular`. Se ela não vier no comando, peça ao usuário uma opção do catálogo em `../../rules/architectures/README.md`:
    - `monolito`
    - `monolito-modular`
