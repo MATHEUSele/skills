@@ -33,7 +33,7 @@ O plugin separa o que deve ser compartilhado do que depende de cada host:
 - **Paralelismo:** use worktrees e escopos de arquivo não sobrepostos por agente.
 - **Segurança:** audite plugins, hooks, scripts e servidores MCP antes de instalar.
 
-Skills novas deste ciclo: `/orquestrar`, `/auditar-agente`, `/portabilidade` e `/mcp`.
+Skills novas deste ciclo: `/orquestrar`, `/auditar-agente`, `/portabilidade`, `/mcp` e `/setup-ia`.
 
 ---
 
@@ -95,6 +95,7 @@ sequenceDiagram
 | Comando | Emoji | O que faz | Altera arquivos? |
 |---|:---:|---|:---:|
 | `/setup-projeto [--arquitetura <opção>]` | 🛠️ | Cria `.agents/` (config, guidelines, arquitetura escolhida, 5 docs, backlog, `sessions.md`, stack) e adaptadores | Sim |
+| `/setup-ia [--map-only\|--context-only\|--check]` | 🧠 | Prepara contexto técnico para agentes e usa o Graphify opcionalmente, sem exigir o setup completo | Sim |
 | `/init` | 🧭 | Lê `sessions.md` + `git log/diff` desde a última sessão e entrega briefing | Não |
 | `/backlog` | 📋 | Renderiza Issues e BACKs com resumo por status e próxima task livre | Não |
 | `/executar <BACK-ID>` | ⚙️ | Lê os docs, muda para branch da Issue, implementa e roda `checks` | Sim |
@@ -152,6 +153,7 @@ skills/
 │     ├─ analise-dados.md
 │     └─ _TEMPLATE.md
 ├─ skills/
+│  ├─ setup-ia/SKILL.md
 │  ├─ setup-projeto/SKILL.md
 │  ├─ init/SKILL.md
 │  ├─ backlog/SKILL.md
@@ -210,7 +212,7 @@ meu-projeto/
 
 O `plugin.json` na raiz transforma este repositório em um plugin pronto:
 1. Copie ou clone esta pasta para `~/.gemini/config/plugins/dev-previsivel/`.
-2. Ative na tela de Customizations e use `/setup-projeto`, `/init`, `/backlog`, `/executar`, `/revisar`, `/end`, `/post`, `/conselho` e `/readme`.
+2. Ative na tela de Customizations e use `/setup-ia`, `/setup-projeto`, `/init`, `/backlog`, `/executar`, `/revisar`, `/end`, `/post`, `/conselho` e `/readme`.
 
 </details>
 
