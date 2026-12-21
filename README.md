@@ -33,7 +33,7 @@ O plugin separa o que deve ser compartilhado do que depende de cada host:
 - **Paralelismo:** use worktrees e escopos de arquivo não sobrepostos por agente.
 - **Segurança:** audite plugins, hooks, scripts e servidores MCP antes de instalar.
 
-Skills novas deste ciclo: `/orquestrar`, `/auditar-agente`, `/portabilidade`, `/mcp` e `/setup-ia`.
+Skills novas deste ciclo: `/orquestrar`, `/auditar-agente`, `/portabilidade`, `/mcp`, `/setup-ia`, `windows-mcp` e `freefall`.
 
 ---
 
@@ -46,7 +46,9 @@ O **Dev Previsível** fixa no repositório o que precisa ser determinístico:
 - **Revisão anti-viés:** `/revisar` usa subagente em contexto isolado (quando suportado), checklist antes do diff e testes adversariais de borda para evitar viés de confirmação.
 - **Documentação visual padronizada:** `/readme` gera `README.md` e SVGs (banner, logo e demo animado) fiéis ao projeto.
 - **Memória entre sessões:** `.agents/sessions.md` guarda decisões e o `HEAD` do git para que o `/init` retome exatamente de onde parou — inclusive detectando mudanças feitas por colegas.
-- **Portátil entre ferramentas:** os mesmos arquivos funcionam no **Antigravity**, **Claude Code** e **Cursor**.
+- **Portátil entre ferramentas:** os mesmos arquivos funcionam no **Antigravity**, **Claude Code**, **Cursor** e Codex, com adaptações específicas quando o host exige.
+
+As integrações de desktop `windows-mcp` e `freefall` ficam disponíveis como skills do Codex com invocação implícita. Diga **Windows MCP** ou **Freefall** para selecionar a integração correspondente quando ela estiver conectada; o Codex não garante slash commands customizados para essas duas skills.
 
 <div align="center">
   <img src="assets/demo.svg" alt="Demonstração do fluxo /init, /executar e /end" width="90%" />
@@ -162,7 +164,9 @@ skills/
 │  ├─ end/SKILL.md
 │  ├─ post/SKILL.md
 │  ├─ conselho/SKILL.md
-│  └─ readme/SKILL.md
+│  ├─ readme/SKILL.md
+│  ├─ windows-mcp/SKILL.md
+│  └─ freefall/SKILL.md
 ├─ templates/
 │  ├─ project.config.yml
 │  ├─ docs-outline.md
@@ -230,6 +234,17 @@ claude --plugin-dir /caminho/para/skills
 </details>
 
 <details>
+<summary><b>Codex e integrações de desktop</b></summary>
+
+O Codex não possui um sincronizador deste repositório. Para disponibilizar as skills, copie `skills/windows-mcp` e `skills/freefall` para `~/.codex/skills/` (ou para `$CODEX_HOME/skills/` quando essa variável estiver definida). A seleção é feita por linguagem natural ou pela invocação da skill; não há garantia de comandos `/windows-mcp` ou `/freefall`.
+
+`windows-mcp` usa as ferramentas conectadas `mcp__windows_mcp_meu__*` para capturar a tela, consultar a árvore de UI e operar a interface em tarefas autorizadas. `freefall` usa as ferramentas MCP `freefall_observe`, `freefall_run_task`, `freefall_task_status`, `freefall_tasks`, `freefall_act`, `freefall_decide`, `freefall_point`, `freefall_stop` e `freefall_set_mode` quando disponíveis. Freefall retorna uma captura por observação; sem o app/brain compatível conectado, a operação fica em dry-run. Nenhuma das skills inicia monitoramento contínuo.
+
+As cópias instaladas não acompanham alterações do repositório automaticamente. Abra uma nova conversa ou reinicie o Codex para recarregar o catálogo.
+
+</details>
+
+<details>
 <summary><b>Cursor</b></summary>
 
 > **Limitação conhecida:** o Cursor não possui instalador de plugins de skills como Antigravity e Claude Code.
@@ -246,11 +261,3 @@ Ao rodar `/setup-projeto` uma vez no repositório do projeto, ele gera `AGENTS.m
 - **Pendências do plugin:**
   - Fechar as decisões transversais em [`rules/code-style.md`](rules/code-style.md) (idioma de identificadores, convenção de nomes, cobertura mínima, logging).
   - Avaliar um comando opcional `/salvar` para registrar `.agents/sessions.md` em pausas sem commit de código.
-
-### Codex: Windows MCP e Freefall
-
-A skill [`windows-mcp`](skills/windows-mcp/SKILL.md) prefere o servidor conectado Windows MCP para capturar a tela, identificar conteúdo visível e operar a interface em tarefas autorizadas. A skill [`freefall`](skills/freefall/SKILL.md) cobre a integração Freefall para observação e tarefas compatíveis. Ambas têm seleção implícita habilitada em `agents/openai.yaml`; não iniciam monitoramento contínuo.
-
-Este repositório não possui sincronizador de skills para o Codex. Para instalar estas skills, copie as pastas `skills/windows-mcp` e `skills/freefall` para `$CODEX_HOME/skills/` (ou `~/.codex/skills/` quando `CODEX_HOME` não estiver definido), preservando os arquivos internos. Confira destinos existentes antes de atualizar para não sobrescrever adaptações locais. As cópias instaladas não acompanham alterações do repositório automaticamente.
-
-Abra uma nova conversa para recarregar o catálogo; se a skill não aparecer, reinicie o Codex. Os servidores precisam estar conectados e suas ferramentas disponíveis. Dizer “Freefall” ou “Windows MCP” orienta a escolha da integração correspondente por linguagem natural; isso não garante conexão quando o servidor está ausente. O Codex não garante slash commands customizados, então não prometo `/freefall` ou `/windows-mcp`. As instalações locais foram feitas separadamente dos manifests de Antigravity e Claude Code, que não registram skills globais no Codex.
